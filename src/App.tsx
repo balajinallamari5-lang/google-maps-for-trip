@@ -201,8 +201,21 @@ export default function App() {
       setActivePage('dashboard');
       pushToast('Signed in successfully.', 'success');
     } catch (err) {
-      const msg = err instanceof Error ? err.message : 'Sign-in failed. Please try again.';
+      const isUnauthorized =
+        (err as { code?: string })?.code === 'auth/unauthorized-domain' ||
+        (err instanceof Error && err.message.includes('auth/unauthorized-domain'));
+      const msg = isUnauthorized
+        ? 'Firebase: Error (auth/unauthorized-domain)'
+        : err instanceof Error
+          ? err.message
+          : 'Sign-in failed. Please try again.';
       setAuthError(msg);
+      pushToast(
+        isUnauthorized
+          ? 'Domain not authorized in Firebase. See instructions below.'
+          : msg,
+        'error'
+      );
       throw err;
     } finally {
       setAuthBusy(false);
