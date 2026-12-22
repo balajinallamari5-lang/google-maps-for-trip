@@ -8,6 +8,7 @@ export const googleAuthProvider = new GoogleAuthProvider();
 
 export const signInWithGoogle = () => signInWithPopup(auth, googleAuthProvider);
 export const logOut = () => signOut(auth);
+export const firebaseProjectId: string = firebaseConfig.projectId;
 
 export async function authFetch(input: string, init: RequestInit = {}): Promise<Response> {
   await auth.authStateReady();
