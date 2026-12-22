@@ -1,11 +1,31 @@
-<div align="center">
+# Google Maps AI — Intelligent Travel Planning Assistant
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+**Tagline:** *Plan Smarter. Explore Further. Travel Better.*
 
-  <h1>Built with AI Studio</h2>
+An intelligent, full-stack road trip planning system combining conversational Gemini AI, modern Google Maps Platform visualization and routing, Firebase Authentication, and PostgreSQL persistence — plus a separately deployable **FastAPI + Google ADK + Google Maps Grounding Lite MCP** backend blueprint.
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+## Architecture Overview
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+1. **Live Web Application (AI Studio Runtime)**
+   - **Frontend:** React 19, TypeScript, Vite, Tailwind CSS v4, Recharts, `@vis.gl/react-google-maps`
+   - **Node.js API Server (`server.ts`):** Express + Vite middleware, Firebase Admin ID token verification, Zod validation, server-side Gemini Interactions API (`gemini-helium`) with Google Maps grounding, deterministic budget calculator
+   - **Database:** Cloud SQL for PostgreSQL (9 normalized UUID-keyed tables via Drizzle ORM)
+   - **Authentication:** Firebase Authentication (Google Sign-In) with atomic PostgreSQL user upsert
 
-</div>
+2. **Separately Deployable Python Backend (`backend/`)**
+   - FastAPI, SQLAlchemy 2.x, Pydantic v2, Argon2 + JWT utilities, deterministic Python Decimal budget calculator, Google ADK agent specification, Google Maps Grounding Lite MCP client (`https://mapstools.googleapis.com/mcp`), `Dockerfile`, and `pytest` tests.
+
+## Folder Structure
+
+- `server.ts` — Express server, REST API routes (`/api/v1/*`), Vite dev middleware
+- `src/db/` — Drizzle ORM PostgreSQL schema (9 tables), pool config, repository
+- `src/server/geminiAgent.ts` — Server-side Gemini TravelPlanningAgent with structured JSON and Google Maps grounding
+- `src/components/` — Landing, Auth, Dashboard, Plan Trip, AI Assistant, Explore, Interactive Map, My Trips, Trip Detail, Favorites, Saved Plans, Profile, Settings, Architecture Guide
+- `backend/` — Deployable Python FastAPI + Google ADK + MCP service
+- `docs/` — Academic documentation with Mermaid architecture, workflow, and ER diagrams
+
+## Key Documentation
+
+- [System Architecture](docs/system-architecture.md)
+- [Database Design & ER Diagram](docs/database-design.md)
+- [Deployment Guide](docs/deployment.md)
